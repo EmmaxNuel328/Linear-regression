@@ -8,45 +8,40 @@ public class LinearRegression {
     private int secondNumber;
     private List<Integer> firstNumbers = new ArrayList<Integer>();
     private List<Integer> secondNumbers = new ArrayList<Integer>();
-    private int sumOfx;
-    private int sumOfy;
+    private List<Integer> squareOfFirstNumbers = new ArrayList<Integer>();
+    private int sumOfFirstNumber;
+    private int sumOfSecondNumber;
+    private int sumOfSquareOfx;
     private int productOfxAndy;
     private List<Integer> productsOfxandy = new ArrayList<Integer>();
-
-    /*public LinearRegression(int firstNumber, int secondNumber) {
-        this.firstNumber = firstNumber;
-        this.secondNumber = secondNumber;
-
-        firstNumbers.add(firstNumber);
-        secondNumbers.add(secondNumber);
-        setSumOfx(this.firstNumbers);
-        setSumOfy(this.secondNumbers);
-        setProductOfxAndy(firstNumber,secondNumber);
+    int numberOfProducts;
+    private int count;
+    private int sumOfxy;
+    private int squareOfaNumber;
+    private int M;
+    private int B;
 
 
-    }*/
-
-    void setSumOfx(List<Integer> firstNumbers) {
+    void setSumOfFirstNumber(List<Integer> firstNumbers) {
         this.firstNumbers = firstNumbers;
         for (Integer number : this.firstNumbers) {
-            sumOfx += number;
-
+            sumOfFirstNumber += number;
         }
     }
 
-    public int getSumOfx() {
-        return sumOfx;
+    public int getSumOfFirstNumber() {
+        return sumOfFirstNumber;
     }
 
-    void setSumOfy(List<Integer> secondNumbers) {
+    void setSumOfSecondNumber(List<Integer> secondNumbers) {
         this.secondNumbers = secondNumbers;
         for (Integer number : this.secondNumbers) {
-            sumOfy += number;
+            sumOfSecondNumber += number;
         }
     }
 
-    public int getSumOfy() {
-        return sumOfy;
+    public int getSumOfSecondNumber() {
+        return sumOfSecondNumber;
     }
 
     void setProductOfxAndy(int x, int y) {
@@ -62,21 +57,83 @@ public class LinearRegression {
     void setProductsOfxAndy(List<Integer> firstNumbers, List<Integer> secondNumbers) {
         this.firstNumbers = firstNumbers;
         this.secondNumbers = secondNumbers;
-
-        int index = 0;
-        for  (int firstValue : this.firstNumbers) {
-            for  (int secondValue : this.secondNumbers) {
-                setProductOfxAndy(firstValue, secondValue);
-
-            }
-            productsOfxandy.add(productOfxAndy);
-
-
-
-        }
+       while(count < firstNumbers.size()) {
+           setProductOfxAndy(firstNumbers.get(count), secondNumbers.get(count));
+           count++;
+           numberOfProducts =  firstNumbers.size();
+           productsOfxandy.add(productOfxAndy);
+       }
     }
 
     public List<Integer> getProductsOfxandy() {
         return productsOfxandy;
     }
+
+    void setSumOfxy(List<Integer> productsOfxy) {
+       this.productsOfxandy = productsOfxy;
+       for (int number : this.productsOfxandy) {
+           sumOfxy += number;
+       }
+    }
+
+    public int getSumOfxy() {
+        return sumOfxy;
+    }
+
+    void setSquareOfAnumber(int firstNumber) {
+        squareOfaNumber = firstNumber  * firstNumber;
+    }
+
+    public int getSquareOfaNumber() {
+        return squareOfaNumber;
+    }
+
+    public void setSquareOfx(List<Integer> firstNumbers) {
+        this.firstNumbers = firstNumbers;
+        for (int number : this.firstNumbers) {
+            setSquareOfAnumber(number);
+            squareOfFirstNumbers.add(squareOfaNumber);
+        }
+    }
+
+    public List<Integer> getSquareOfx() {
+        return squareOfFirstNumbers;
+    }
+
+    public int getSumOfSquareOfx(List<Integer> squareOfFirstNumbers) {
+        this.squareOfFirstNumbers =  squareOfFirstNumbers;
+        for (Integer number : this.squareOfFirstNumbers) {
+            sumOfSquareOfx += number;
+        }
+        return sumOfSquareOfx;
+    }
+
+    public void setM(int numberOfProducts, int sumOfFirstNumber, int sumOfSecondNumber,int sumOfxy,int sumOfSquareOfx) {
+        this.numberOfProducts = numberOfProducts;
+        this.sumOfFirstNumber = sumOfFirstNumber;
+        this.sumOfSecondNumber = sumOfSecondNumber;
+        this.sumOfSquareOfx = sumOfSquareOfx;
+        this.sumOfxy = sumOfxy;
+        M = ((this.numberOfProducts * this.sumOfxy) - (sumOfFirstNumber) * (sumOfSecondNumber))/((firstNumbers.size() * sumOfSquareOfx) - (sumOfFirstNumber * sumOfFirstNumber));
+    }
+
+    public double getM() {
+        System.out.println(M);
+        return M;
+    }
+
+
+    public void setB(){
+        B = (sumOfSecondNumber - (M * sumOfFirstNumber)) /(firstNumbers.size());
+    }
+
+    public double getB(){
+        System.out.println(B);
+        return B;
+    }
+    public String toString(){
+        System.out.println("y = " + M + "x + " + B);
+        return "y = " + M + "x + " + B;
+    }
+
 }
